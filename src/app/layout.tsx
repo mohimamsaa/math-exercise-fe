@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Fredoka } from "next/font/google";
 import "./globals.css";
+import FooterBar from "@/component/footerbar";
+import Sidebar from "@/component/sidebar";
+import { UserProvider } from "@/provider/user";
+
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +34,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fredoka.variable} antialiased`}
       >
-        {children}
+        <UserProvider>
+          <div className="flex flex-row">
+            <div className="hidden md:flex w-40 bg-white text-black p-4">
+              <Sidebar />
+            </div>
+
+            <main className="flex-1 p-4 pb-16 md:pb-4">{children}</main>
+
+            <div className="fixed bottom-0 left-0 right-0 md:hidden">
+              <FooterBar />
+            </div>
+          </div>
+        </UserProvider>
       </body>
     </html>
   );
