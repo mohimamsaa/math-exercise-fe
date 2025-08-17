@@ -2,10 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-1. Create .env file on the root and add your backend url 
+1. Create .env file on the root and add your backend url ex: http://localhost:3001/api
 
 ```bash
-NEXT_PUBLIC_API_URL=<<YOUR_BACKEND_URL>>
+NEXT_PUBLIC_API_URL=<<YOUR_BACKEND_URL>> + "/api"
 ```
 
 2. run the development server:
